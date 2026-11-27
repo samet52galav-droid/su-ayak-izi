@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Okul İçi Su Tüketimi</title>
+<style>
+:root{--bg:#f3f8fa;--card:#fff;--ink:#12303a;--mut:#5b7480;--line:#d5e3e9;--dir:#1f7fb8;--ind:#e0903a;--acc:#0b5f86;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b21;--card:#16272f;--ink:#e3f0f5;--mut:#92aab5;--line:#294049;--dir:#4fb3e6;--ind:#f0a85c;--acc:#4fb3e6;--onacc:#06232f}}
+:root[data-theme="dark"]{--bg:#0e1b21;--card:#16272f;--ink:#e3f0f5;--mut:#92aab5;--line:#294049;--dir:#4fb3e6;--ind:#f0a85c;--acc:#4fb3e6;--onacc:#06232f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+.w{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:2rem;line-height:1.15;margin:8px 0 4px}
+h2{font-size:1.25rem;margin:0 0 10px}
+p.s{color:var(--mut);margin:0 0 16px}
+nav{display:flex;gap:8px;margin:14px 0 18px}
+nav button{font:inherit;padding:9px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:.92rem;color:var(--ink)}
+label small{display:block;color:var(--mut);font-size:.8rem}
+input,select{width:100%;font:inherit;padding:8px 10px;margin-top:4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{font:inherit;font-weight:bold;padding:12px 22px;border:0;border-radius:8px;background:var(--acc);color:var(--onacc);cursor:pointer}
+.live{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:10px 14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.d{background:var(--dir)}.i{background:var(--ind)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.k div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.k b{display:block;font-size:1.5rem}
+.k span{color:var(--mut);font-size:.82rem}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);min-width:90px}
+.bar i{display:block}
+.msg{padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:1rem}
+.empty{color:var(--mut);margin:4px 0}
+.nm{font:inherit;background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;text-align:left}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Okul İçi Su Tüketimi</h1>
+<p class="s">Okulda geçirdiğin bir günde ne kadar su kullanıyorsun? Yalnızca okul içindeki kullanımını düşün; evdeki kullanımı sayma.</p>
+<nav>
+<button id="tF" aria-pressed="true">Katıl</button>
+<button id="tR" aria-pressed="false">Sonuçlar</button>
+</nav>
+
+<section id="vF">
+<div class="c">
+<h2>Öğrenci bilgileri</h2>
+<div class="g">
+<label>Ad<input id="ad" autocomplete="off"></label>
+<label>Soyad<input id="soyad" autocomplete="off"></label>
+<label>Okul numarası<input id="no" inputmode="numeric" autocomplete="off"></label>
+<label>Sınıf<select id="sinif"><option value="">Seç</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+<label>Şube<input id="sube" maxlength="3" placeholder="A, B, C…" autocomplete="off"></label>
+</div>
+</div>
+<div class="c"><h2><span class="dot d"></span>Doğrudan su kullanımı</h2><p class="s">Okulda musluktan kullandığın su. Bilmiyorsan en yakın tahmini yaz.</p><div class="g" id="qD"></div></div>
+<div class="c"><h2><span class="dot i"></span>Dolaylı su kullanımı</h2><p class="s">Okulda yediğin, içtiğin ve kullandığın ürünlerin üretimi için harcanan gizli su.</p><div class="g" id="qI"></div></div>
+<div class="live">
+<div><span class="dot d"></span>Doğrudan <b id="lD">0</b> L &nbsp; <span class="dot i"></span>Dolaylı <b id="lI">0</b> L &nbsp; Toplam <b id="lT">0</b> L/okul günü</div>
+<button class="b" id="kaydet">Sonucu kaydet</button>
+</div>
+<p id="err" class="empty" role="alert"></p>
+</section>
+
+<section id="vR" hidden>
+<div id="note"></div>
+<label class="c" style="display:block">Öğrenci ara<input id="ara" type="search" placeholder="Ad, soyad, okul no veya şube (örn. 10-B)" autocomplete="off"></label>
+<div class="k" id="kp"></div>
+<div id="dt"></div>
+<div id="gr"></div>
+</section>
+</div>
+
+<script>
+(function(){
+var DIRECT=[
+{id:'wc_kez',t:'Okulda günde kaç kez tuvalet sifonu çekiyorsun?',u:'kez',max:15,v:0},
+{id:'el_kez',t:'Okulda günde kaç kez elini yıkıyorsun?',u:'kez',max:20,v:0},
+{id:'el_musluk',t:'El yıkarken sabunlama sırasında musluk açık kalıyor mu?',sel:[['kapali','Hayır, kapatıyorum'],['acik','Evet, açık kalıyor']]},
+{id:'icme',t:'Okulda günde kaç pet şişe (0,5 litre) su içiyorsun?',u:'şişe',max:10,v:0},
+{id:'sise',t:'Okulda günde kaç kez matara/şişeni musluktan dolduruyorsun?',u:'kez',max:10,v:0}
+];
+var INDIRECT=[
+{id:'tavuk',t:'Okulda haftada kaç porsiyon (100 g) tavuk yiyorsun?',u:'porsiyon',max:20,v:0},
+{id:'sut',t:'Okulda günde kaç adet (kutu/şişe/kase) süt, ayran veya yoğurt tüketiyorsun?',u:'adet',max:10,v:0},
+{id:'ekmek',t:'Okulda günde kaç dilim ekmek/simit/tost yiyorsun?',u:'adet',max:10,v:0},
+{id:'sebze',t:'Okulda günde kaç porsiyon meyve-sebze yiyorsun?',u:'porsiyon',max:10,v:0},
+{id:'cikolata',t:'Okulda haftada kaç çikolata/gofret/bisküvi (50 g) yiyorsun?',u:'adet',max:30,v:0},
+{id:'cay',t:'Okulda günde kaç çay içiyorsun?',u:'adet',max:10,v:0},
+{id:'kahve',t:'Okulda günde kaç fincan kahve içiyorsun?',u:'fincan',max:10,v:0},
+{id:'kagit',t:'Okulda günde kaç sayfa kâğıt kullanıyorsun (not, fotokopi, çıktı)?',u:'sayfa',max:100,v:0}
+];
+function calc(a){
+ var n=function(k){return Number(a[k])||0};
+ var d=n('wc_kez')*6+n('el_kez')*(a.el_musluk==='acik'?4:2)+n('icme')*0.5+n('sise')*0.5;
+ var i=n('tavuk')*430/5+n('sut')*200+n('ekmek')*40+n('sebze')*60+n('cikolata')*850/5+n('cay')*30+n('kahve')*140+n('kagit')*10;
+ return {d:Math.round(d),i:Math.round(i)};
+}
+var $=function(x){return document.getElementById(x)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function build(list,box){
+ box.innerHTML=list.map(function(q){
+  if(q.sel)return '<label>'+esc(q.t)+'<select id="q_'+q.id+'">'+q.sel.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></label>';
+  return '<label>'+esc(q.t)+'<small>'+q.u+' (0–'+q.max+')</small><input type="number" min="0" max="'+q.max+'" step="any" inputmode="decimal" value="0" id="q_'+q.id+'"></label>';
+ }).join('');
+}
+build(DIRECT,$('qD'));build(INDIRECT,$('qI'));
+function answers(){
+ var a={};DIRECT.concat(INDIRECT).forEach(function(q){
+  var e=$('q_'+q.id);var v=e.value;
+  if(!q.sel){v=Math.min(q.max,Math.max(0,parseFloat(v)||0))}
+  a[q.id]=v;});
+ return a;
+}
+function live(){var r=calc(answers());$('lD').textContent=r.d;$('lI').textContent=r.i;$('lT').textContent=r.d+r.i}
+document.querySelectorAll('#vF input,#vF select').forEach(function(e){e.addEventListener('input',live)});
+
+function show(v){
+ $('vF').hidden=v!=='F';$('vR').hidden=v!=='R';
+ $('tF').setAttribute('aria-pressed',v==='F');$('tR').setAttribute('aria-pressed',v==='R');
+}
+$('tF').onclick=function(){show('F')};$('tR').onclick=function(){show('R');render()};
+
+var rows=[],col=null,isOwner=false,shared=false;
+function render(){
+ var tot={d:0,i:0};rows.forEach(function(r){tot.d+=r.d;tot.i+=r.i});
+ var N=rows.length;
+ $('note').innerHTML=shared?'':'<div class="msg">Kayıtlar bu görünümde paylaşılmıyor; yalnızca bu oturumda görünür.</div>';
+ var avg=N?Math.round((tot.d+tot.i)/N):0;
+ $('kp').innerHTML=[[N,'katılımcı öğrenci'],[tot.d.toLocaleString('tr-TR')+' L','okul doğrudan / okul günü'],[tot.i.toLocaleString('tr-TR')+' L','okul dolaylı / okul günü'],[(tot.d+tot.i).toLocaleString('tr-TR')+' L','okul toplam / okul günü'],[avg.toLocaleString('tr-TR')+' L','kişi başı toplam / okul günü']]
+  .map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+ var out='';var q=($('ara').value||'').trim().toLocaleLowerCase('tr');var match=function(r){return !q||(r.ad+' '+r.soyad+' '+r.no+' '+r.sinif+'-'+r.sube+' '+r.sinif+r.sube).toLocaleLowerCase('tr').indexOf(q)>-1};
+ [9,10,11,12].forEach(function(g){
+  var L=rows.filter(function(r){return String(r.sinif)===String(g)}).sort(function(a,b){
+   return String(a.sube).localeCompare(String(b.sube),'tr')||(parseInt(a.no)||0)-(parseInt(b.no)||0)});
+  var sd=0,si=0;L.forEach(function(r){sd+=r.d;si+=r.i});
+  out+='<div class="c"><h2>'+g+'. sınıflar</h2>';
+  if(!L.length){out+='<p class="empty">Henüz katılım yok.</p></div>';return}
+  out+='<div class="tw"><table><thead><tr><th>Sınıf</th><th class="n">No</th><th>Ad Soyad</th><th class="n">Doğrudan</th><th class="n">Dolaylı</th><th class="n">Toplam</th><th>Oran</th>'+(isOwner?'<th></th>':'')+'</tr></thead><tbody>';
+  L.filter(match).forEach(function(r){
+   var t=r.d+r.i||1;
+   out+='<tr><td>'+g+'-'+esc(r.sube)+'</td><td class="n">'+esc(r.no)+'</td><td><button class="nm" data-r="'+esc(r.id)+'" title="Ayrıntıyı gör">'+esc(r.ad)+' '+esc(r.soyad)+'</button></td><td class="n">'+r.d.toLocaleString('tr-TR')+'</td><td class="n">'+r.i.toLocaleString('tr-TR')+'</td><td class="n"><b>'+(r.d+r.i).toLocaleString('tr-TR')+'</b></td><td><div class="bar" title="Mavi: doğrudan, turuncu: dolaylı"><i class="d" style="width:'+(r.d/t*100)+'%"></i><i class="i" style="width:'+(r.i/t*100)+'%"></i></div></td>'+(isOwner?'<td><button class="x" data-id="'+esc(r.id)+'" aria-label="Kaydı sil">✕</button></td>':'')+'</tr>';
+  });
+  out+='<tr><td colspan="3"><b>'+g+'. sınıf toplamı ('+L.length+' öğrenci)</b></td><td class="n"><b>'+sd.toLocaleString('tr-TR')+'</b></td><td class="n"><b>'+si.toLocaleString('tr-TR')+'</b></td><td class="n"><b>'+(sd+si).toLocaleString('tr-TR')+'</b></td><td></td>'+(isOwner?'<td></td>':'')+'</tr></tbody></table></div>'+(function(){var S={},ks=[];L.forEach(function(r){if(!S[r.sube]){S[r.sube]={n:0,d:0,i:0};ks.push(r.sube)}S[r.sube].n++;S[r.sube].d+=r.d;S[r.sube].i+=r.i});ks.sort(function(a,b){return String(a).localeCompare(String(b),'tr')});var h='<h2 style="margin-top:18px">'+g+'. sınıf şube başına su kullanımı</h2><div class="tw"><table><thead><tr><th>Şube</th><th class="n">Öğrenci</th><th class="n">Doğrudan</th><th class="n">Dolaylı</th><th class="n">Şube toplamı</th><th class="n">Kişi başı</th></tr></thead><tbody>';ks.forEach(function(k){var s=S[k],t=s.d+s.i;h+='<tr><td><b>'+g+'-'+esc(k)+'</b></td><td class="n">'+s.n+'</td><td class="n">'+s.d.toLocaleString('tr-TR')+'</td><td class="n">'+s.i.toLocaleString('tr-TR')+'</td><td class="n"><b>'+t.toLocaleString('tr-TR')+' L</b></td><td class="n">'+Math.round(t/s.n).toLocaleString('tr-TR')+' L</td></tr>'});return h+'</tbody></table></div>'})()+'</div>';
+ });
+ $('dt').innerHTML='';$('gr').hidden=false;$('kp').hidden=false;$('gr').innerHTML=out;
+ $('gr').querySelectorAll('.nm').forEach(function(b){b.onclick=function(){detail(b.getAttribute('data-r'))}});
+ $('gr').querySelectorAll('.x').forEach(function(b){b.onclick=function(){
+  var id=b.getAttribute('data-id');
+  if(col){col.doc(id).delete().catch(function(){})}else{rows=rows.filter(function(r){return r.id!==id});render()}}});
+}
+
+function lit(id,a){var n=Number(a[id])||0;var m={wc_kez:6,icme:0.5,sise:0.5,tavuk:86,sut:200,ekmek:40,sebze:60,cikolata:170,cay:30,kahve:140,kagit:10};if(id==='el_musluk')return null;if(id==='el_kez')return n*(a.el_musluk==='acik'?4:2);return n*(m[id]||0)}
+function detail(id){
+ var r=rows.filter(function(x){return x.id===id})[0];if(!r)return;
+ var a=r.cevap||{};
+ function part(list,title,tot,cls){
+  var h='<h2 style="margin-top:14px"><span class="dot '+cls+'"></span>'+title+' — '+tot.toLocaleString('tr-TR')+' L</h2><div class="tw"><table><thead><tr><th>Soru</th><th class="n">Cevap</th><th class="n">Su (L)</th></tr></thead><tbody>';
+  list.forEach(function(q){
+   var v=a[q.id],ans,l=lit(q.id,a);
+   if(q.sel){var o=q.sel.filter(function(x){return x[0]===v})[0];ans=o?o[1]:'-'}else{ans=(v===undefined?0:v)+' '+q.u}
+   h+='<tr><td>'+esc(q.t)+'</td><td class="n">'+esc(ans)+'</td><td class="n">'+(l===null?'':(Math.round(l*10)/10).toLocaleString('tr-TR'))+'</td></tr>';
+  });
+  return h+'</tbody></table></div>';
+ }
+ $('kp').hidden=true;$('gr').hidden=true;
+ $('dt').innerHTML='<div class="c"><button class="b" id="geri">Listeye dön</button><h2 style="margin-top:14px">'+esc(r.ad)+' '+esc(r.soyad)+'</h2><p class="s">Sınıf '+esc(r.sinif)+'-'+esc(r.sube)+' · Okul no '+esc(r.no)+'</p><div class="k"><div><b>'+r.d.toLocaleString('tr-TR')+' L</b><span>doğrudan / okul günü</span></div><div><b>'+r.i.toLocaleString('tr-TR')+' L</b><span>dolaylı / okul günü</span></div><div><b>'+(r.d+r.i).toLocaleString('tr-TR')+' L</b><span>toplam / okul günü</span></div></div>'+part(DIRECT,'Doğrudan su',r.d,'d')+part(INDIRECT,'Dolaylı su',r.i,'i')+'</div>';
+ $('geri').onclick=render;window.scrollTo(0,0);
+}
+$('kaydet').onclick=function(){
+ var ad=$('ad').value.trim(),soyad=$('soyad').value.trim(),no=$('no').value.trim(),sinif=$('sinif').value,sube=$('sube').value.trim().toLocaleUpperCase('tr');
+ if(!ad||!soyad||!no||!sinif||!sube){$('err').textContent='Ad, soyad, okul numarası, sınıf ve şube alanlarını doldur.';return}
+ $('err').textContent='';
+ var a=answers(),r=calc(a);
+ var rec={ad:ad,soyad:soyad,no:no,sinif:sinif,sube:sube,cevap:a,d:r.d,i:r.i,ts:Date.now()};
+ var done=function(){
+  show('R');render();window.scrollTo(0,0);
+  ['ad','soyad','no','sube'].forEach(function(k){$(k).value=''});$('sinif').value='';
+ };
+ if(col){col.add(rec).then(done).catch(function(){$('err').textContent='Kayıt yapılamadı. Bu sayfayı açma yetkin kaydetmeye izin vermiyor olabilir.'})}
+ else{rec.id='l'+Date.now();rows.push(rec);done()}
+};
+
+live();
+$('ara').addEventListener('input',render);
+(async function(){
+ try{
+  var u=window.claude&&await claude.use('user');
+  if(u)isOwner=await u.isOwner();
+  var db=window.claude&&await claude.use('db');
+  if(db){
+   col=db.collection('kayitlar');shared=true;
+   col.onSnapshot(function(s){
+    rows=s.docs.map(function(d){var x=d.data()||{};x.id=d.id;
+     if(x.cevap){var r=calc(x.cevap);x.d=r.d;x.i=r.i}
+     x.d=Number(x.d)||0;x.i=Number(x.i)||0;return x});
+    if(!$('vR').hidden)render();
+   },function(){});
+  }
+ }catch(e){}
+})();
+})();
+</script>
+</body>
+</html>
